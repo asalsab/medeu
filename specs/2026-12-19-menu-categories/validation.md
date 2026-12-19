@@ -22,7 +22,9 @@
 - [ ] In booking mode, each card shows add/remove quantity controls directly in the menu.
 - [ ] Quantity subtotals and the total update in place; the bottom action continues with or without dishes.
 - [ ] An available booking slot opens the regular Menu tab in booking mode, with the tab bar visible.
-- [ ] Tapping a dish in booking mode and choosing “Pre-order” returns to the regular menu with one item added.
+- [ ] In Dish details, “Pre-order” changes to a compact quantity control; its count is retained when going back to Menu.
+- [ ] Visible +/− controls take only a small part of each menu card and remain tappable.
+- [ ] Back navigation from Dish details returns toward the right to the previous Menu screen.
 - [ ] When the booking is less than two hours away, pre-order controls are disabled and booking without dishes remains available.
 - [ ] No dependency was added; the screen remains readable on phone widths and
       in the web browser.

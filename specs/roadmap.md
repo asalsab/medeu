@@ -105,6 +105,11 @@ before implementation begins.
 - [x] Align names and UZS prices at the bottom of pastel dish cards and details panels.
 - [x] Keep shared placeholder photography hidden; distinct dish photos are deferred until image generation can be run.
 
+## Phase 17 — Compact pre-order controls and back navigation
+- [x] Reduce the size of Menu card +/− controls while keeping usable touch areas.
+- [x] Make Dish details “Pre-order” turn into an adjustable quantity stepper and retain the count in Menu.
+- [x] Return from Dish details with the normal backward navigation transition.
+
 ## Later (not planned for the MVP)
 - Connect the app to restaurant availability and booking services so staff can
   confirm or cancel requests and guests can see the updated status.

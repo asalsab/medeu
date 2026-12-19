@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { MENU_CATEGORIES, menuItems, popularDishNames, type MenuCategory } from '@/data/menuItems';
 import { hasActiveBookingDraft } from '@/data/bookings';
+import { loadMenuOrderDraft, saveMenuOrderDraft } from '@/data/menuOrderDraft';
 
 const popularDishNameSet = new Set<string>(popularDishNames);
 const popularDishes = menuItems.filter((dish) => popularDishNameSet.has(dish.name));
@@ -47,7 +48,14 @@ export default function MenuScreen() {
   useFocusEffect(useCallback(() => {
     let active = true;
     if (params.bookingFlow === 'true') {
-      hasActiveBookingDraft().then((exists) => { if (active) setDraftActive(exists); });
+      hasActiveBookingDraft().then(async (exists) => {
+        if (!active) return;
+        setDraftActive(exists);
+        if (exists) {
+          const items = await loadMenuOrderDraft();
+          if (active) setQuantities(items);
+        }
+      });
     } else {
       setDraftActive(false);
     }
@@ -73,7 +81,11 @@ export default function MenuScreen() {
   }
 
   function changeQuantity(dishName: string, change: number) {
-    setQuantities((current) => ({ ...current, [dishName]: Math.max(0, (current[dishName] ?? 0) + change) }));
+    setQuantities((current) => {
+      const next = { ...current, [dishName]: Math.max(0, (current[dishName] ?? 0) + change) };
+      if (bookingMode && preorderAllowed) void saveMenuOrderDraft(next);
+      return next;
+    });
   }
 
   function continueBooking() {
@@ -109,9 +121,9 @@ export default function MenuScreen() {
                 <Text style={styles.price}>{formatPrice(dish.price)}</Text>
               </View>
               {bookingMode ? <View style={styles.orderControls}>
-                <Pressable style={styles.countButton} onPress={() => changeQuantity(dish.name, -1)} accessibilityLabel={`Remove one ${dish.name}`} accessibilityRole="button"><Text style={styles.countText}>−</Text></Pressable>
+                <Pressable hitSlop={8} style={styles.countButton} onPress={() => changeQuantity(dish.name, -1)} accessibilityLabel={`Remove one ${dish.name}`} accessibilityRole="button"><Text style={styles.countText}>−</Text></Pressable>
                 <Text style={styles.quantity} accessibilityLabel={`${quantity} ${dish.name} selected`}>{quantity}</Text>
-                <Pressable disabled={!preorderAllowed} style={[styles.countButton, !preorderAllowed && styles.disabled]} onPress={() => changeQuantity(dish.name, 1)} accessibilityLabel={`Add one ${dish.name}`} accessibilityRole="button"><Text style={styles.countText}>+</Text></Pressable>
+                <Pressable hitSlop={8} disabled={!preorderAllowed} style={[styles.countButton, !preorderAllowed && styles.disabled]} onPress={() => changeQuantity(dish.name, 1)} accessibilityLabel={`Add one ${dish.name}`} accessibilityRole="button"><Text style={styles.countText}>+</Text></Pressable>
               </View> : null}
             </View>;
           })}
@@ -133,6 +145,6 @@ const styles = StyleSheet.create({
   header: { alignItems: 'center', marginBottom: 14 }, title: { color: '#2B1718', fontSize: 32, fontWeight: '700' }, bookingContext: { color: '#40333A', fontSize: 15, lineHeight: 21, marginBottom: 12, padding: 10, borderRadius: 8, backgroundColor: '#F3E8EE' },
   categoryScroller: { marginHorizontal: -16, marginBottom: 12 }, categoryList: { paddingHorizontal: 16, gap: 8 }, categoryButton: { minHeight: 56, justifyContent: 'center', paddingHorizontal: 14, borderRadius: 28, backgroundColor: '#F0E4EA' }, selectedCategoryButton: { backgroundColor: '#6A4560' }, categoryText: { color: '#463341', fontSize: 16, fontWeight: '700' }, selectedCategoryText: { color: '#FFFFFF' },
   sectionTitle: { color: '#523B50', fontSize: 24, fontWeight: '700', marginBottom: 12 }, grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 12 }, card: { width: '48%', minHeight: 150, padding: 12, justifyContent: 'flex-end', borderRadius: 12, borderWidth: 1, borderColor: '#E3D6DE', overflow: 'hidden' }, dishInfo: { minHeight: 68, justifyContent: 'flex-end', paddingHorizontal: 4, paddingTop: 6 }, dishName: { color: '#2B2530', fontSize: 16, fontWeight: '700' }, price: { color: '#443844', fontSize: 14, fontWeight: '600', marginTop: 4 },
-  orderControls: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: 9, marginTop: 10 }, countButton: { width: 48, height: 56, alignItems: 'center', justifyContent: 'center', borderRadius: 8, backgroundColor: '#65465E' }, disabled: { opacity: 0.4 }, countText: { color: '#FFFFFF', fontSize: 24, fontWeight: '700' }, quantity: { minWidth: 24, textAlign: 'center', color: '#2B2530', fontSize: 17, fontWeight: '700' },
+  orderControls: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: 6, marginTop: 8 }, countButton: { width: 34, height: 36, alignItems: 'center', justifyContent: 'center', borderRadius: 8, backgroundColor: '#65465E' }, disabled: { opacity: 0.4 }, countText: { color: '#FFFFFF', fontSize: 20, fontWeight: '700' }, quantity: { minWidth: 22, textAlign: 'center', color: '#2B2530', fontSize: 16, fontWeight: '700' },
   orderFooter: { gap: 6, paddingHorizontal: 16, paddingTop: 10, paddingBottom: 10, backgroundColor: '#FFF9F5', borderTopWidth: 1, borderTopColor: '#E3D6DE' }, cutoff: { color: '#6E4318', fontSize: 13, lineHeight: 18, paddingVertical: 4 }, subtotal: { color: '#443844', fontSize: 13 }, total: { color: '#2B2530', fontSize: 17, fontWeight: '700', textAlign: 'right' }, continueButton: { minHeight: 56, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 14, borderRadius: 8, backgroundColor: '#65465E' }, continueText: { color: '#FFFFFF', fontSize: 17, fontWeight: '700', textAlign: 'center' },
 });

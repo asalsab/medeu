@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { findFreeTable } from '../data/tables';
 import { setActiveBookingDraft } from '../data/bookings';
+import { clearMenuOrderDraft } from '../data/menuOrderDraft';
 
 export default function AvailabilityScreen() {
   const router = useRouter();
@@ -11,6 +12,7 @@ export default function AvailabilityScreen() {
   const table = findFreeTable(count, date, time);
 
   async function continueToMenu() {
+    await clearMenuOrderDraft();
     await setActiveBookingDraft(true);
     router.push({ pathname: '/(tabs)/menu', params: { bookingFlow: 'true', date, time, guests, table: String(table?.number ?? ''), items: '{}' } });
   }

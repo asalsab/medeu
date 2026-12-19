@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { saveBooking, setActiveBookingDraft, type BookingOrderItem } from '../data/bookings';
+import { clearMenuOrderDraft } from '../data/menuOrderDraft';
 
 export default function BookingSubmitScreen() {
   const router = useRouter();
@@ -32,6 +33,7 @@ export default function BookingSubmitScreen() {
         items,
         createdAt: new Date().toISOString(),
       });
+      await clearMenuOrderDraft();
       await setActiveBookingDraft(false);
       router.push({ pathname: '/request-sent', params: { ...params, name: name.trim(), phone: phone.trim() } });
     } catch {
