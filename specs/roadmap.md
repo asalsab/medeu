@@ -1,73 +1,91 @@
 # Roadmap
 
-Build one small, reviewable slice at a time. The sequence follows the guest
-flow in `docs/wireframes/IMG_1446.jpeg` and the availability, dish selection,
-booking, and pre-order messages in `docs/uml/IMG_1445.jpeg`. The class model is
-in `docs/uml/IMG_1444.jpeg`. Use Medeu branding throughout. Keep every button
-at least 56 React Native layout units high.
+Build one small, reviewable slice at a time, in the guest's order of use:
+Home, menu, dish details, booking, optional pre-order, and My Bookings. Follow
+the screen sketches in `docs/wireframes/`, including the Menu wireframe at
+`docs/wireframes/8F32399D-1C5A-46D0-A940-C5FC84A41BA8_1.jpeg`. Use Medeu
+branding throughout. Keep buttons at least 56 React Native layout units high.
+Each phase gets its own `plan.md`, `requirements.md`, and `validation.md`
+before implementation begins.
 
-## Phase 1 — Home and navigation
-- [ ] Remove the Expo template example with `npm run reset-project`.
-- [ ] Add Home, Menu, and My Bookings tabs.
-- [ ] Build the Medeu home screen with restaurant photo, opening hours,
-      “Book a table” and “View menu” actions.
+## Phase 1 — Finish Home and navigation
+- [ ] Respect the iPhone safe area so the Welcome title clears the camera cut-out.
+- [ ] Show the word “Breakfast” only once; it is already part of the bundled photo.
+- [ ] Give the Menu and Booking actions filled backgrounds and high-contrast
+      text. Keep them at least 56 layout units high with 18 pt labels.
+- [ ] Adjust the tab bar so the full My Bookings label is visible on iPhone.
+- [ ] Check the Home screen and tab labels on iPhone and web at common screen sizes.
 
-## Phase 2 — Menu list
-- [ ] Add mock `MenuItem` data with category, name, photo, description, price
-      in UZS, and preparation time in minutes.
-- [ ] Show menu items grouped by category with photo, name, and UZS price.
-- [ ] Allow guests to move between categories and open a dish.
+## Phase 2 — Prepare mock menu data
+- [ ] Add mock dishes for Popular, Beef, Kazy, Pastries, and Milk drinks.
+- [ ] Store each dish's name, category, photo, description, UZS price, and
+      preparation time in TypeScript data.
+- [ ] Use the supplied local dish photo as a placeholder for all dishes until
+      separate photos are provided. Do not add a photo service or dependency.
 
-## Phase 3 — Dish details
-- [ ] Show a selected dish's photo, name, description, price, and preparation
-      time.
-- [ ] Provide a clear action to add the dish to a pre-order and return to the
-      menu.
+## Phase 3 — Show the Popular menu grid
+- [ ] Open the Menu tab with Popular selected by default.
+- [ ] Show Popular dishes in a grid of cards with photo, name, and price in UZS.
+- [ ] Keep cards non-navigating in this phase; dish navigation arrives with
+      the Dish details screen.
 
-## Phase 4 — Booking slot and availability
-- [ ] Add a booking form for date, time, and guest count, following
-      `chooseSlot(date, time, guests)` in the sequence diagram.
-- [ ] Add mock `Table` data with table number and spot count.
-- [ ] Check availability for the chosen date and time, considering whether a
-      table has enough spots for the guest count.
+## Phase 4 — Switch menu categories
+- [ ] Add category tabs for Popular, Beef, Kazy, Pastries, and Milk drinks.
+- [ ] Show the selected category's dishes in the card grid and make the active
+      category clear.
+- [ ] Keep dish cards non-navigating until Phase 5.
 
-## Phase 5 — No-table path
+## Phase 5 — Open Dish details
+- [ ] Tapping a dish card opens its details screen.
+- [ ] Show the dish photo, name, description, UZS price, and preparation time.
+- [ ] Provide a clear way back to the menu. Add-to-pre-order behavior comes later.
+
+## Phase 6 — Choose a booking slot
+- [ ] Replace the Booking placeholder with a form for date, time, and guest
+      count, following `chooseSlot(date, time, guests)` in the sequence diagram.
+
+## Phase 7 — Check table availability
+- [ ] Add mock table data with table number and spot count.
+- [ ] Check whether a table is free at the selected date and time and has enough
+      spots for the selected guest count.
+
+## Phase 8 — Handle unavailable times
 - [ ] Show a clear unavailable message when no suitable table is free.
-- [ ] Let the guest return to choose another time and check again.
-- [ ] Continue to dish selection only after a suitable table is found.
+- [ ] Let guests choose another time and check again.
+- [ ] Continue to pre-order only after a suitable table is found.
 
-## Phase 6 — Optional pre-order
-- [ ] Show menu and dish details in the available-table booking flow.
-- [ ] Let the guest add or remove dishes and adjust quantities.
-- [ ] Show each dish, quantity, subtotal, and total in UZS.
-- [ ] Allow guests to continue without dishes; a pre-order cannot exist without
-      a booking.
-- [ ] Enforce the two-hour minimum before the booking. If there is less than
-      two hours, explain that pre-order is unavailable and allow booking
-      without one.
+## Phase 9 — Add dishes to an optional pre-order
+- [ ] In an available-table booking flow, let guests add and remove dishes
+      using the menu and Dish details screen.
+- [ ] Keep pre-orders attached to a booking; guests can continue without one.
 
-## Phase 7 — Contact and submit booking
+## Phase 10 — Adjust pre-order quantities and totals
+- [ ] Let guests change dish quantities.
+- [ ] Show each selected dish, quantity, subtotal, and total in UZS.
+
+## Phase 11 — Enforce the pre-order cutoff
+- [ ] Allow a pre-order only when the booking is at least two hours away.
+- [ ] When there is less than two hours, explain that pre-order is unavailable
+      and allow the guest to book without one.
+
+## Phase 12 — Submit and save a booking request
 - [ ] Collect the guest's name and phone number after slot and optional dish
       selection, as in the wireflow.
-- [ ] Create one booking containing date, time, guest count, customer details,
-      and the optional pre-order.
-- [ ] Set status to `requested` on submission and show a waiting-for-restaurant
-      confirmation screen. Do not label a request as confirmed.
-- [ ] Save the booking on the device with the approved AsyncStorage dependency,
-      so it remains available after closing and reopening the app.
-- [ ] Keep pre-order dish quantities attached to that booking. Restaurant
-      confirmation and delivery to a kitchen system require staff-side support
-      that is outside this MVP.
+- [ ] Create a booking with date, time, guest count, customer details, and any
+      pre-order. Set its status to `requested`.
+- [ ] Show a waiting-for-restaurant message; do not label the request confirmed.
+- [ ] Save the booking and its dish quantities on the device with the approved
+      AsyncStorage dependency.
 
-## Phase 8 — My Bookings
-- [ ] Load saved booking details from AsyncStorage and show requested,
-      confirmed, or cancelled status in My Bookings.
-- [ ] Show pre-ordered dishes and quantities when the booking has a pre-order.
-- [ ] Keep the screen honest about the no-server MVP: a newly submitted
-      request cannot be confirmed or cancelled by restaurant staff in this app.
+## Phase 13 — Show My Bookings
+- [ ] Show “No bookings yet” when no saved bookings exist.
+- [ ] Show the guest's saved bookings, requested/confirmed/cancelled status,
+      and pre-ordered dishes and quantities when present.
+- [ ] Explain that the app cannot confirm or cancel a request because it has no
+      live restaurant connection.
 
 ## Later (not planned for the MVP)
 - Connect the app to restaurant availability and booking services so staff can
-  confirm or cancel requests and the guest can see the updated status.
+  confirm or cancel requests and guests can see the updated status.
 - Send confirmed pre-orders and dish quantities to the kitchen.
 - Add online payment, reviews, loyalty points, and notifications.
