@@ -10,8 +10,9 @@ export default function TabLayout() {
         headerShown: false,
         tabBarActiveTintColor: red,
         tabBarInactiveTintColor: '#5C4A4A',
-        tabBarStyle: { backgroundColor: '#FFF9F5', borderTopColor: pink, height: 64, paddingTop: 6 },
-        tabBarLabelStyle: { fontSize: 14, fontWeight: '600' },
+        // Let the navigator include the iPhone home-indicator safe area.
+        tabBarStyle: { backgroundColor: '#FFF9F5', borderTopColor: pink },
+        tabBarLabelStyle: { fontSize: 14, fontWeight: '600', lineHeight: 20 },
       }}>
       <Tabs.Screen name="index" options={{ title: 'Home', tabBarAccessibilityLabel: 'Home tab' }} />
       <Tabs.Screen name="menu" options={{ title: 'Menu', tabBarAccessibilityLabel: 'Menu tab' }} />

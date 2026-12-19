@@ -8,6 +8,12 @@
       and in the web browser using `w`.
 - [ ] Home opens by default and shows “Welcome”, the Medeu logo with “Kazakh
       dish”, daily hours 9:30–23:00, and the Specials breakfast photo.
+- [ ] “Welcome” is fully visible and not covered by the camera cut-out; the
+      iPhone safe area is respected.
+- [ ] “Breakfast” appears once on the Specials banner.
+- [ ] The Menu and Booking buttons have filled backgrounds and high-contrast
+      text, and are at least 56 px high.
+- [ ] The “My Bookings” tab label is not clipped.
 - [ ] The tab bar has exactly three labelled tabs: Home, Menu, and My Bookings.
 - [ ] Tapping Menu opens the empty Menu placeholder; tapping My Bookings opens
       the empty My Bookings placeholder.
