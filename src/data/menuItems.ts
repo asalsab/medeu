@@ -1,5 +1,3 @@
-import type { ImageSourcePropType } from 'react-native';
-
 export const FOOD_CATEGORIES = ['Beef', 'Kazy', 'Pastries', 'Milk drinks'] as const;
 export type FoodCategory = (typeof FOOD_CATEGORIES)[number];
 
@@ -9,13 +7,13 @@ export type MenuCategory = (typeof MENU_CATEGORIES)[number];
 export type MenuItem = {
   name: string;
   category: FoodCategory;
-  photo: ImageSourcePropType;
+  photo: number;
   description: string;
   price: number;
   prepTime: number;
 };
 
-const placeholderPhoto: ImageSourcePropType = require('@/assets/images/menu-dish-placeholder.jpg');
+const placeholderPhoto: number = require('@/assets/images/menu-dish-placeholder.jpg');
 
 export const menuItems: MenuItem[] = [
   {
