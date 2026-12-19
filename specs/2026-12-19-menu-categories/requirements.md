@@ -25,15 +25,16 @@ Kazy, Pastries, and Milk drinks.
   multiple food categories.
 - Keep the selected category visually distinct and expose selection to
   accessibility services.
-- Preserve the vertically scrolling card grid with photo, name, and UZS price.
+- Preserve the vertically scrolling card grid with name and UZS price. Dish
+  photos are hidden; use varied light pastel card backgrounds.
 - Preserve the bottom Home, Menu, and My Bookings tabs while scrolling.
 
 ## Out of scope
 
-- Dish card navigation and Dish details.
+- Changes to dish information; standard menu cards still open Dish details.
 - Changes to Home or Booking behavior.
 - Changes to menu data or photos.
-- Booking, pre-order, or persistence behavior.
+- Persistence of unfinished pre-orders.
 - New dependencies.
 
 ## Decisions

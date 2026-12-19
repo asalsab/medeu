@@ -1,98 +1,137 @@
-import { Image } from 'expo-image';
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { MENU_CATEGORIES, menuItems, popularDishNames, type MenuCategory } from '@/data/menuItems';
+import { hasActiveBookingDraft } from '@/data/bookings';
 
 const popularDishNameSet = new Set<string>(popularDishNames);
 const popularDishes = menuItems.filter((dish) => popularDishNameSet.has(dish.name));
+const pastelColors = ['#F7E6E8', '#E5F0E5', '#FFF0D8', '#E7EAF7', '#F4E6F4', '#E2F1EF', '#F8EADD', '#E8EDF3'];
 
 function formatPrice(price: number) {
   return `${price.toLocaleString('en-US').replace(/,/g, ' ')} UZS`;
 }
 
+function readQuantities(value?: string) {
+  try {
+    const parsed: unknown = JSON.parse(value ?? '{}');
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) return parsed as Record<string, number>;
+  } catch { /* Keep an empty order when the route has no selection. */ }
+  return {};
+}
+
 export default function MenuScreen() {
   const router = useRouter();
+  const params = useLocalSearchParams<{ bookingFlow?: string; date?: string; time?: string; guests?: string; table?: string; items?: string; category?: string }>();
+  const [draftActive, setDraftActive] = useState(params.bookingFlow === 'true');
+  const bookingMode = params.bookingFlow === 'true' && draftActive;
+  const slotTimestamp = new Date(`${params.date ?? ''}T${params.time ?? '00:00'}:00`).getTime();
+  const preorderAllowed = Number.isFinite(slotTimestamp) && slotTimestamp - Date.now() >= 2 * 60 * 60 * 1000;
   const [selectedCategory, setSelectedCategory] = useState<MenuCategory>('Popular');
-  const visibleDishes =
-    selectedCategory === 'Popular'
-      ? popularDishes
-      : menuItems.filter((dish) => dish.category === selectedCategory);
+  const [quantities, setQuantities] = useState<Record<string, number>>(() => readQuantities(params.items));
+
+  useEffect(() => {
+    setQuantities(readQuantities(params.items));
+  }, [params.items]);
+
+  useEffect(() => {
+    if (params.bookingFlow === 'true' && !preorderAllowed) setQuantities({});
+  }, [params.bookingFlow, params.date, params.time, preorderAllowed]);
+
+  useEffect(() => {
+    if (MENU_CATEGORIES.includes(params.category as MenuCategory)) setSelectedCategory(params.category as MenuCategory);
+  }, [params.category]);
+
+  useFocusEffect(useCallback(() => {
+    let active = true;
+    if (params.bookingFlow === 'true') {
+      hasActiveBookingDraft().then((exists) => { if (active) setDraftActive(exists); });
+    } else {
+      setDraftActive(false);
+    }
+    return () => { active = false; };
+  }, [params.bookingFlow]));
+
+  const visibleDishes = selectedCategory === 'Popular'
+    ? popularDishes
+    : menuItems.filter((dish) => dish.category === selectedCategory);
+  const selected = useMemo(() => menuItems
+    .filter((dish) => preorderAllowed && (quantities[dish.name] ?? 0) > 0)
+    .map((dish) => ({ name: dish.name, quantity: quantities[dish.name], price: dish.price })), [preorderAllowed, quantities]);
+  const total = selected.reduce((sum, item) => sum + item.quantity * item.price, 0);
+
+  const flowParams = {
+    bookingFlow: bookingMode ? 'true' : 'false',
+    date: params.date ?? '', time: params.time ?? '', guests: params.guests ?? '', table: params.table ?? '',
+    items: JSON.stringify(quantities), category: selectedCategory,
+  };
+
+  function openDish(dishName: string) {
+    router.push({ pathname: '/dish-details', params: { ...flowParams, dishName } });
+  }
+
+  function changeQuantity(dishName: string, change: number) {
+    setQuantities((current) => ({ ...current, [dishName]: Math.max(0, (current[dishName] ?? 0) + change) }));
+  }
+
+  function continueBooking() {
+    router.push({ pathname: '/booking-submit', params: {
+      date: params.date ?? '', time: params.time ?? '', guests: params.guests ?? '', table: params.table ?? '', items: JSON.stringify(selected),
+    } });
+  }
 
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}>
-      <ScrollView contentContainerStyle={styles.content}>
-        <View style={styles.header}>
-          <Image
-            source={require('@/assets/images/medeu-logo.jpg')}
-            contentFit="contain"
-            style={styles.logo}
-            accessibilityLabel="Medeu, Kazakh dish"
-          />
-          <Text style={styles.title}>Menu</Text>
-        </View>
+      <ScrollView style={styles.list} contentContainerStyle={styles.content}>
+        <View style={styles.header}><Text style={styles.title}>Menu</Text></View>
+        {bookingMode ? <Text style={styles.bookingContext}>Pre-order for {params.date} at {params.time} · {params.guests} guests · Table {params.table}</Text> : null}
 
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          style={styles.categoryScroller}
-          contentContainerStyle={styles.categoryList}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.categoryScroller} contentContainerStyle={styles.categoryList}>
           {MENU_CATEGORIES.map((category) => {
-            const selected = selectedCategory === category;
-            return (
-              <Pressable
-                key={category}
-                style={[styles.categoryButton, selected && styles.selectedCategoryButton]}
-                onPress={() => setSelectedCategory(category)}
-                accessibilityRole="tab"
-                accessibilityState={{ selected }}>
-                <Text style={[styles.categoryText, selected && styles.selectedCategoryText]}>
-                  {category}
-                </Text>
-              </Pressable>
-            );
+            const isSelected = selectedCategory === category;
+            return <Pressable key={category} style={[styles.categoryButton, isSelected && styles.selectedCategoryButton]} onPress={() => setSelectedCategory(category)} accessibilityRole="tab" accessibilityState={{ selected: isSelected }}>
+              <Text style={[styles.categoryText, isSelected && styles.selectedCategoryText]}>{category}</Text>
+            </Pressable>;
           })}
         </ScrollView>
 
         <Text style={styles.sectionTitle}>{selectedCategory}</Text>
         <View style={styles.grid}>
-          {visibleDishes.map((dish) => (
-            <Pressable
-              key={dish.name}
-              style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
-              onPress={() => router.push({ pathname: '/dish-details', params: { dishName: dish.name } })}
-              accessibilityRole="button"
-              accessibilityLabel={`View details for ${dish.name}`}>
-              <Image source={dish.photo} contentFit="cover" style={styles.photo} />
-              <Text style={styles.dishName}>{dish.name}</Text>
-              <Text style={styles.price}>{formatPrice(dish.price)}</Text>
-            </Pressable>
-          ))}
+          {visibleDishes.map((dish) => {
+            const quantity = quantities[dish.name] ?? 0;
+            const dishIndex = menuItems.findIndex((item) => item.name === dish.name);
+            return <View key={dish.name} style={[styles.card, { backgroundColor: pastelColors[dishIndex % pastelColors.length] }]}>
+              <Pressable onPress={() => openDish(dish.name)} accessibilityRole="button" accessibilityLabel={`View details for ${dish.name}`} style={styles.dishInfo}>
+                <Text style={styles.dishName}>{dish.name}</Text>
+                <Text style={styles.price}>{formatPrice(dish.price)}</Text>
+              </Pressable>
+              {bookingMode ? <View style={styles.orderControls}>
+                <Pressable style={styles.countButton} onPress={() => changeQuantity(dish.name, -1)} accessibilityLabel={`Remove one ${dish.name}`} accessibilityRole="button"><Text style={styles.countText}>−</Text></Pressable>
+                <Text style={styles.quantity} accessibilityLabel={`${quantity} ${dish.name} selected`}>{quantity}</Text>
+                <Pressable disabled={!preorderAllowed} style={[styles.countButton, !preorderAllowed && styles.disabled]} onPress={() => changeQuantity(dish.name, 1)} accessibilityLabel={`Add one ${dish.name}`} accessibilityRole="button"><Text style={styles.countText}>+</Text></Pressable>
+              </View> : null}
+            </View>;
+          })}
         </View>
       </ScrollView>
+
+      {bookingMode ? <View style={styles.orderFooter}>
+        {!preorderAllowed ? <Text style={styles.cutoff}>Pre-orders need two hours to prepare. You can still book this table without dishes.</Text> : null}
+        {selected.map((item) => <Text key={item.name} style={styles.subtotal}>{item.quantity} × {item.name}: {formatPrice(item.quantity * item.price)}</Text>)}
+        <Text style={styles.total}>Total: {formatPrice(total)}</Text>
+        <Pressable style={styles.continueButton} onPress={continueBooking} accessibilityRole="button"><Text style={styles.continueText}>{selected.length ? 'Continue with pre-order' : 'Book without pre-order'}</Text></Pressable>
+      </View> : null}
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#FFF9F5' },
-  content: { paddingHorizontal: 16, paddingTop: 12, paddingBottom: 24 },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 16, marginBottom: 18 },
-  logo: { width: 112, height: 64 },
-  title: { color: '#2B1718', fontSize: 32, fontWeight: '700' },
-  categoryScroller: { marginHorizontal: -16, marginBottom: 12 },
-  categoryList: { paddingHorizontal: 16, gap: 8 },
-  categoryButton: { minHeight: 56, justifyContent: 'center', paddingHorizontal: 14, borderRadius: 28, backgroundColor: '#FCE1E4' },
-  selectedCategoryButton: { backgroundColor: '#C91924' },
-  categoryText: { color: '#7A1720', fontSize: 16, fontWeight: '700' },
-  selectedCategoryText: { color: '#FFFFFF' },
-  sectionTitle: { color: '#C91924', fontSize: 24, fontWeight: '700', marginBottom: 12 },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 14 },
-  card: { width: '48%', padding: 8, borderRadius: 10, borderWidth: 1, borderColor: '#E8DCDD', backgroundColor: '#FFFFFF' },
-  cardPressed: { opacity: 0.75 },
-  photo: { width: '100%', height: 126, borderRadius: 7, backgroundColor: '#FCE1E4' },
-  dishName: { color: '#2B1718', fontSize: 16, fontWeight: '700', marginTop: 8 },
-  price: { color: '#5C4A4A', fontSize: 14, fontWeight: '600', marginTop: 4 },
+  screen: { flex: 1, backgroundColor: '#FFF9F5' }, list: { flex: 1 }, content: { paddingHorizontal: 16, paddingTop: 12, paddingBottom: 20 },
+  header: { alignItems: 'center', marginBottom: 14 }, title: { color: '#2B1718', fontSize: 32, fontWeight: '700' }, bookingContext: { color: '#40333A', fontSize: 15, lineHeight: 21, marginBottom: 12, padding: 10, borderRadius: 8, backgroundColor: '#F3E8EE' },
+  categoryScroller: { marginHorizontal: -16, marginBottom: 12 }, categoryList: { paddingHorizontal: 16, gap: 8 }, categoryButton: { minHeight: 56, justifyContent: 'center', paddingHorizontal: 14, borderRadius: 28, backgroundColor: '#F0E4EA' }, selectedCategoryButton: { backgroundColor: '#6A4560' }, categoryText: { color: '#463341', fontSize: 16, fontWeight: '700' }, selectedCategoryText: { color: '#FFFFFF' },
+  sectionTitle: { color: '#523B50', fontSize: 24, fontWeight: '700', marginBottom: 12 }, grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 12 }, card: { width: '48%', minHeight: 130, padding: 12, justifyContent: 'space-between', borderRadius: 12, borderWidth: 1, borderColor: '#E3D6DE' }, dishInfo: { minHeight: 66 }, dishName: { color: '#2B2530', fontSize: 16, fontWeight: '700' }, price: { color: '#443844', fontSize: 14, fontWeight: '600', marginTop: 6 },
+  orderControls: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: 9, marginTop: 10 }, countButton: { width: 48, height: 56, alignItems: 'center', justifyContent: 'center', borderRadius: 8, backgroundColor: '#65465E' }, disabled: { opacity: 0.4 }, countText: { color: '#FFFFFF', fontSize: 24, fontWeight: '700' }, quantity: { minWidth: 24, textAlign: 'center', color: '#2B2530', fontSize: 17, fontWeight: '700' },
+  orderFooter: { gap: 6, paddingHorizontal: 16, paddingTop: 10, paddingBottom: 10, backgroundColor: '#FFF9F5', borderTopWidth: 1, borderTopColor: '#E3D6DE' }, cutoff: { color: '#6E4318', fontSize: 13, lineHeight: 18, paddingVertical: 4 }, subtotal: { color: '#443844', fontSize: 13 }, total: { color: '#2B2530', fontSize: 17, fontWeight: '700', textAlign: 'right' }, continueButton: { minHeight: 56, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 14, borderRadius: 8, backgroundColor: '#65465E' }, continueText: { color: '#FFFFFF', fontSize: 17, fontWeight: '700', textAlign: 'center' },
 });

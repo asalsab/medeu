@@ -24,7 +24,8 @@ of that booking. A booking is **requested** when submitted and becomes
   booking.
 
 ## Scope of the first version (MVP)
-- Browse Medeu's menu with photos and prices in UZS, grouped by category.
+- Browse Medeu's menu with prices in UZS, grouped by category. Dish cards use
+  light pastel color panels without dish photos.
 - Open dish details and add dishes with quantities to an optional pre-order.
 - Choose a date, time, and guest count; check mock table availability and
   suggest another time when no suitable table is free.

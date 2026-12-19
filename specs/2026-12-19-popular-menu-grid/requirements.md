@@ -10,8 +10,8 @@ category tabs and filtering arrive in Phase 4.
 
 - Follow the Menu sketch at
   `docs/wireframes/8F32399D-1C5A-46D0-A940-C5FC84A41BA8_1.jpeg`.
-- Use the Phase 2 `menuItems` and `popularDishNames` data and the bundled local
-  dish photo.
+- Use the Phase 2 `menuItems` and `popularDishNames` data. Dish photos are not
+  displayed in the customer menu.
 - The app uses Expo Router tabs, React Native, and `StyleSheet`; add no
   dependency.
 - Dish cards do not navigate until the later Dish details phase.
@@ -22,7 +22,8 @@ category tabs and filtering arrive in Phase 4.
 - Open the same Menu screen from the Home Menu button and the Menu tab.
 - Show the curated Popular selection as a vertically scrolling, two-column
   grid of at least eight dishes.
-- Show each card's bundled photo, name, and price in UZS.
+- Show each card's name and price in UZS on a light pastel background; do not
+  render dish photography in the customer UI.
 - Keep the Home, Menu, and My Bookings bottom tab bar visible while scrolling.
 - Keep dish cards non-navigating in this phase.
 
@@ -38,6 +39,5 @@ category tabs and filtering arrive in Phase 4.
 
 - Popular is the initial and only menu selection shown in this phase.
 - Display all dishes in `popularDishNames`, which contains at least eight items.
-- Use the same local placeholder photo for all cards until real photos are
-  provided.
+- Use light pastel backgrounds for the cards and omit dish photos.
 - Use the existing tab route so both entry points show the same Menu screen.

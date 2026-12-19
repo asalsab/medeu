@@ -15,6 +15,16 @@ export type BookingRecord = {
 };
 
 const STORAGE_KEY = 'medeu.bookings.v1';
+const ACTIVE_BOOKING_DRAFT_KEY = 'medeu.active-booking-draft.v1';
+
+export async function setActiveBookingDraft(active: boolean): Promise<void> {
+  if (active) await AsyncStorage.setItem(ACTIVE_BOOKING_DRAFT_KEY, 'true');
+  else await AsyncStorage.removeItem(ACTIVE_BOOKING_DRAFT_KEY);
+}
+
+export async function hasActiveBookingDraft(): Promise<boolean> {
+  return (await AsyncStorage.getItem(ACTIVE_BOOKING_DRAFT_KEY)) === 'true';
+}
 
 export async function getBookings(): Promise<BookingRecord[]> {
   const stored = await AsyncStorage.getItem(STORAGE_KEY);

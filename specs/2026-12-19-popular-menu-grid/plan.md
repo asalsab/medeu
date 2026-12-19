@@ -10,7 +10,8 @@
 
 2. **Show the Popular dish cards**
    - Show the Medeu menu heading and a two-column grid from the Phase 2 data.
-   - Each card shows the local photo, dish name, and price in UZS.
+   - Each card shows the dish name and price in UZS on a pastel background,
+     without a dish photo.
    - Show all eight or more dishes in the Popular selection; cards do not open
      Dish details until that later phase.
 

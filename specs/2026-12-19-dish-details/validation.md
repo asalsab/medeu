@@ -4,9 +4,13 @@
 
 - [ ] `npx tsc --noEmit` completes successfully.
 - [ ] Tapping a dish card opens the matching Dish details screen.
-- [ ] Details show the matching bundled photo, name, description, UZS price,
-      and preparation time.
+- [ ] Details show the matching pastel color card, name, description, UZS
+      price, and preparation time without a dish photo.
 - [ ] Back to Menu returns to the Menu tab with category filtering available.
 - [ ] An unknown dish parameter shows a useful message and a way back to Menu.
-- [ ] No add-to-pre-order action or new dependency is added in this phase.
+- [ ] Without booking context, the bottom action says “Book a table” and opens
+      the booking flow.
+- [ ] With booking context, the bottom action says “Pre-order”, adds one dish,
+      and returns to the regular menu.
+- [ ] No new dependency is added in this phase.
 - [ ] The screen remains readable on phone widths and in the web browser.

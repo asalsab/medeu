@@ -10,8 +10,8 @@
    - Popular shows the curated dishes from Phase 2, including dishes from
      different food categories.
    - Each food category shows only dishes assigned to that category.
-   - Keep the existing photo, name, UZS price, scrolling grid, and fixed bottom
-     tab bar.
+   - Keep dish name, UZS price, varied pastel card colors, the scrolling grid,
+     and fixed bottom tab bar. Hide dish photos in the customer UI.
 
 3. **Review Phase 4**
    - Follow `validation.md`; fix filtering, selection, scrolling, and layout

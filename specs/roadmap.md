@@ -20,12 +20,14 @@ before implementation begins.
 - [x] Add mock dishes for Popular, Beef, Kazy, Pastries, and Milk drinks.
 - [x] Store each dish's name, category, photo, description, UZS price, and
       preparation time in TypeScript data.
-- [x] Use the supplied local dish photo as a placeholder for all dishes until
-      separate photos are provided. Do not add a photo service or dependency.
+- [x] Keep the supplied photo as a local data placeholder for future asset
+      replacement; do not render dish photos in the customer UI or add a photo
+      service/dependency.
 
 ## Phase 3 — Show the Popular menu grid
 - [x] Open the Menu tab with Popular selected by default.
-- [x] Show Popular dishes in a grid of cards with photo, name, and price in UZS.
+- [x] Show Popular dishes in a grid of pastel cards with name and price in UZS;
+      dish photos are hidden in the customer UI.
 - [x] Keep cards non-navigating in this phase; dish navigation arrives with
       the Dish details screen.
 
@@ -37,7 +39,8 @@ before implementation begins.
 
 ## Phase 5 — Open Dish details
 - [x] Tapping a dish card opens its details screen.
-- [x] Show the dish photo, name, description, UZS price, and preparation time.
+- [x] Show the dish name, description, UZS price, and preparation time on a
+      pastel card without a dish photo.
 - [x] Provide a clear way back to the menu. Add-to-pre-order behavior comes later.
 
 ## Phase 6 — Choose a booking slot
@@ -83,6 +86,15 @@ before implementation begins.
       and pre-ordered dishes and quantities when present.
 - [x] Explain that the app cannot confirm or cancel a request because it has no
       live restaurant connection.
+
+## Phase 14 — Build pre-orders in the regular Menu tab
+- [x] After a suitable table is found, open the regular Menu tab with the slot
+      and table context instead of a separate pre-order menu screen.
+- [x] Show dish quantity controls and live item/total prices in that menu.
+- [x] Keep “Book a table” for Dish details without a booking; show “Pre-order”
+      within a booking flow and return to the regular menu after adding.
+- [x] Hide dish photos in customer screens and use readable pastel card colors.
+- [x] Use explicit visible text colors in the Full name and phone fields.
 
 ## Later (not planned for the MVP)
 - Connect the app to restaurant availability and booking services so staff can

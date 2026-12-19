@@ -2,12 +2,18 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { findFreeTable } from '../data/tables';
+import { setActiveBookingDraft } from '../data/bookings';
 
 export default function AvailabilityScreen() {
   const router = useRouter();
   const { date = '', time = '', guests = '1' } = useLocalSearchParams<{ date?: string; time?: string; guests?: string }>();
   const count = Number(guests);
   const table = findFreeTable(count, date, time);
+
+  async function continueToMenu() {
+    await setActiveBookingDraft(true);
+    router.push({ pathname: '/(tabs)/menu', params: { bookingFlow: 'true', date, time, guests, table: String(table?.number ?? ''), items: '{}' } });
+  }
 
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}>
@@ -17,7 +23,7 @@ export default function AvailabilityScreen() {
         <Text style={styles.detail}>{date} at {time} · {count} {count === 1 ? 'guest' : 'guests'}</Text>
         {table ? <>
           <Text style={styles.detail}>Table {table.number} seats up to {table.spots}.</Text>
-          <Pressable style={[styles.button, { alignSelf: 'center' }]} onPress={() => router.push({ pathname: '/booking-details', params: { date, time, guests, table: String(table.number) } })} accessibilityRole="button"><Text style={styles.buttonText}>Continue</Text></Pressable>
+          <Pressable style={[styles.button, { alignSelf: 'center' }]} onPress={continueToMenu} accessibilityRole="button"><Text style={styles.buttonText}>Choose dishes in Menu</Text></Pressable>
         </> : <>
           <Text style={styles.detail}>No table has enough seats at this time. Choose another time or reduce the guest count.</Text>
           <Pressable style={[styles.button, { alignSelf: 'center' }]} onPress={() => router.back()} accessibilityRole="button"><Text style={styles.buttonText}>Choose another time</Text></Pressable>

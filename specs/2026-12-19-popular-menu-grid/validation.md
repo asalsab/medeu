@@ -6,8 +6,8 @@
 - [ ] `npx expo start` launches without startup errors.
 - [ ] Tapping the Home Menu button opens the Menu grid.
 - [ ] Tapping the Menu tab opens the same Menu grid.
-- [ ] The Popular grid shows at least eight cards, each with a local photo,
-      dish name, and price in UZS.
+- [ ] The Popular grid shows at least eight cards with dish name and price in
+      UZS on varied pastel backgrounds, without dish photos.
 - [ ] The dish list scrolls vertically to the last dish.
 - [ ] The Home, Menu, and My Bookings bottom tab bar stays visible while the
       dish list scrolls.

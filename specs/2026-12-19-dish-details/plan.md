@@ -8,8 +8,8 @@
    - Resolve the dish from the local Phase 2 catalog.
 
 2. **Show the selected dish**
-   - Display its bundled photo, name, description, UZS price, and preparation
-     time.
+   - Display its name, description, UZS price, and preparation time on a
+     pastel color card without the bundled photo.
    - Provide a clear button that returns to the Menu screen.
 
 3. **Review Phase 5**
