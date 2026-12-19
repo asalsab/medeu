@@ -1,23 +1,22 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { findFreeTable } from '../data/tables';
 
-export default function AvailabilityPlaceholderScreen() {
+export default function AvailabilityScreen() {
   const router = useRouter();
-  const { date, time, guests } = useLocalSearchParams<{ date?: string; time?: string; guests?: string }>();
+  const { date = '', time = '', guests = '1' } = useLocalSearchParams<{ date?: string; time?: string; guests?: string }>();
+  const count = Number(guests);
+  const table = findFreeTable(count, time);
 
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}>
-      <Pressable
-        style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}
-        onPress={() => router.back()}
-        accessibilityRole="button">
-        <Text style={styles.backText}>‹  Back</Text>
-      </Pressable>
+      <Pressable style={styles.button} onPress={() => router.back()} accessibilityRole="button"><Text style={styles.buttonText}>‹  Back</Text></Pressable>
       <View style={styles.content}>
-        <Text style={styles.title}>Availability check coming next</Text>
-        <Text style={styles.slot}>{date} at {time}</Text>
-        <Text style={styles.slot}>{guests} guests</Text>
+        <Text style={styles.title}>{table ? 'A table is available' : 'No table available'}</Text>
+        <Text style={styles.detail}>{date} at {time} · {count} {count === 1 ? 'guest' : 'guests'}</Text>
+        {table ? <Text style={styles.detail}>Table {table.number} seats up to {table.spots}.</Text> : <Text style={styles.detail}>Please return and choose another time or a smaller group.</Text>}
+        {table ? <Text style={styles.detail}>You can continue with this slot.</Text> : null}
       </View>
     </SafeAreaView>
   );
@@ -25,10 +24,9 @@ export default function AvailabilityPlaceholderScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, padding: 20, backgroundColor: '#FFF9F5' },
-  backButton: { minHeight: 56, minWidth: 100, alignSelf: 'flex-start', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16, borderRadius: 8, backgroundColor: '#FCE1E4' },
-  backText: { color: '#C91924', fontSize: 18, fontWeight: '700' },
-  content: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 24 },
-  title: { color: '#2B1718', fontSize: 24, fontWeight: '700', textAlign: 'center' },
-  slot: { color: '#5C4A4A', fontSize: 18, textAlign: 'center' },
-  pressed: { opacity: 0.75 },
+  content: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 16, padding: 24 },
+  title: { color: '#2B1718', fontSize: 26, fontWeight: '700', textAlign: 'center' },
+  detail: { color: '#5C4A4A', fontSize: 18, textAlign: 'center' },
+  button: { minHeight: 56, minWidth: 110, alignSelf: 'flex-start', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 18, borderRadius: 8, backgroundColor: '#C91924' },
+  buttonText: { color: '#FFFFFF', fontSize: 18, fontWeight: '700' },
 });
