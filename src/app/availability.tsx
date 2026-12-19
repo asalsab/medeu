@@ -15,11 +15,13 @@ export default function AvailabilityScreen() {
       <View style={styles.content}>
         <Text style={styles.title}>{table ? 'A table is available' : 'No table available'}</Text>
         <Text style={styles.detail}>{date} at {time} · {count} {count === 1 ? 'guest' : 'guests'}</Text>
-        {table ? <Text style={styles.detail}>Table {table.number} seats up to {table.spots}.</Text> : <>
+        {table ? <>
+          <Text style={styles.detail}>Table {table.number} seats up to {table.spots}.</Text>
+          <Pressable style={[styles.button, { alignSelf: 'center' }]} onPress={() => router.push({ pathname: '/booking-details', params: { date, time, guests, table: String(table.number) } })} accessibilityRole="button"><Text style={styles.buttonText}>Continue</Text></Pressable>
+        </> : <>
           <Text style={styles.detail}>No table has enough seats at this time. Choose another time or reduce the guest count.</Text>
           <Pressable style={[styles.button, { alignSelf: 'center' }]} onPress={() => router.back()} accessibilityRole="button"><Text style={styles.buttonText}>Choose another time</Text></Pressable>
         </>}
-        {table ? <Text style={styles.detail}>You can continue with this slot.</Text> : null}
       </View>
     </SafeAreaView>
   );

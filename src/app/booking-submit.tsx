@@ -1,0 +1,28 @@
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useState } from 'react';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+export default function BookingSubmitScreen() {
+  const router = useRouter();
+  const params = useLocalSearchParams<{ date?: string; time?: string; guests?: string; table?: string; items?: string }>();
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [error, setError] = useState('');
+  function submit() {
+    if (!name.trim() || phone.trim().length < 7) { setError('Enter your name and a valid phone number.'); return; }
+    router.push({ pathname: '/request-sent', params: { ...params, name: name.trim(), phone: phone.trim() } });
+  }
+  return <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}>
+    <View style={styles.content}>
+      <Pressable style={styles.back} onPress={() => router.back()} accessibilityRole="button"><Text style={styles.backText}>‹  Back</Text></Pressable>
+      <Text style={styles.title}>Your contact details</Text>
+      <Text style={styles.subtitle}>{params.date} at {params.time} · {params.guests} guests · Table {params.table}</Text>
+      <TextInput value={name} onChangeText={setName} placeholder="Full name" style={styles.input} accessibilityLabel="Full name" />
+      <TextInput value={phone} onChangeText={setPhone} placeholder="Phone number" keyboardType="phone-pad" style={styles.input} accessibilityLabel="Phone number" />
+      {error ? <Text style={styles.error}>{error}</Text> : null}
+      <Pressable style={styles.primary} onPress={submit} accessibilityRole="button"><Text style={styles.primaryText}>Send booking request</Text></Pressable>
+    </View>
+  </SafeAreaView>;
+}
+const styles = StyleSheet.create({ screen: { flex: 1, padding: 20, backgroundColor: '#FFF9F5' }, content: { flex: 1, justifyContent: 'center', gap: 14 }, back: { minHeight: 56, alignSelf: 'flex-start', justifyContent: 'center', paddingHorizontal: 18, backgroundColor: '#FCE1E4', borderRadius: 8 }, backText: { color: '#C91924', fontSize: 18, fontWeight: '700' }, title: { color: '#2B1718', fontSize: 27, fontWeight: '700' }, subtitle: { color: '#5C4A4A', fontSize: 16 }, input: { minHeight: 56, borderWidth: 1, borderColor: '#8A7373', borderRadius: 8, paddingHorizontal: 14, backgroundColor: '#FFFFFF', fontSize: 18 }, error: { color: '#A01620', fontSize: 15 }, primary: { minHeight: 56, alignItems: 'center', justifyContent: 'center', backgroundColor: '#C91924', borderRadius: 8 }, primaryText: { color: '#FFFFFF', fontSize: 18, fontWeight: '700' } });
