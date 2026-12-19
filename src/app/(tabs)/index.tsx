@@ -1,19 +1,23 @@
 import { Image } from 'expo-image';
-import { Link } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 const colors = { red: '#C91924', ink: '#2B1718', pink: '#FCE1E4', cream: '#FFF9F5', orange: '#A64B00' };
 
 export default function HomeScreen() {
+  const router = useRouter();
+  const { height } = useWindowDimensions();
+  const compact = height < 760;
+
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={[styles.content, compact && styles.compactContent]}>
         <Text style={styles.welcome}>Welcome</Text>
         <Image
           source={require('@/assets/images/medeu-logo.jpg')}
           contentFit="contain"
-          style={styles.logo}
+          style={[styles.logo, compact && styles.compactLogo]}
           accessibilityLabel="Medeu, Kazakh dish"
         />
         <Text style={styles.hours}>Daily 9:30–23:00</Text>
@@ -22,25 +26,25 @@ export default function HomeScreen() {
           <Image
             source={require('@/assets/images/breakfast-special.jpg')}
             contentFit="cover"
-            style={styles.banner}
+            style={[styles.banner, compact && styles.compactBanner]}
             accessibilityLabel="Breakfast: traditional Kazakh bread and baursak"
           />
         </View>
         <View style={styles.actions}>
-          <Link href="/(tabs)/menu" asChild>
-            <Pressable
-              style={({ pressed }) => [styles.button, styles.menuButton, pressed && styles.pressed]}
-              accessibilityRole="button">
-              <Text style={styles.buttonText}>Menu</Text>
-            </Pressable>
-          </Link>
-          <Link href="/booking" asChild>
-            <Pressable
-              style={({ pressed }) => [styles.button, styles.bookingButton, pressed && styles.pressed]}
-              accessibilityRole="button">
-              <Text style={styles.buttonText}>Booking</Text>
-            </Pressable>
-          </Link>
+          <Pressable
+            style={({ pressed }) => [styles.button, styles.menuButton, pressed && styles.pressed]}
+            onPress={() => router.navigate('/(tabs)/menu')}
+            accessibilityRole="button"
+            accessibilityLabel="Open Menu tab">
+            <Text pointerEvents="none" style={styles.buttonText}>Menu</Text>
+          </Pressable>
+          <Pressable
+            style={({ pressed }) => [styles.button, styles.bookingButton, pressed && styles.pressed]}
+            onPress={() => router.push('/booking')}
+            accessibilityRole="button"
+            accessibilityLabel="Open Booking screen">
+            <Text pointerEvents="none" style={styles.buttonText}>Booking</Text>
+          </Pressable>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -50,12 +54,15 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.cream },
   content: { alignItems: 'center', paddingHorizontal: 24, paddingTop: 12, paddingBottom: 24, gap: 16 },
+  compactContent: { paddingTop: 8, paddingBottom: 16, gap: 12 },
   welcome: { color: colors.ink, fontSize: 32, fontWeight: '700', textAlign: 'center' },
   logo: { width: '100%', height: 130, borderRadius: 8 },
+  compactLogo: { height: 100 },
   hours: { color: colors.ink, fontSize: 20, fontWeight: '600', textAlign: 'center' },
   specials: { width: '100%', gap: 8 },
   specialsTitle: { color: colors.red, fontSize: 28, fontWeight: '700' },
   banner: { width: '100%', height: 190, borderRadius: 10, backgroundColor: colors.pink },
+  compactBanner: { height: 145 },
   actions: { width: '100%', flexDirection: 'row', gap: 12 },
   button: { flex: 1, minHeight: 56, alignItems: 'center', justifyContent: 'center', borderRadius: 8 },
   menuButton: { backgroundColor: colors.red },

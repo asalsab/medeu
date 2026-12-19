@@ -12,7 +12,13 @@
       iPhone safe area is respected.
 - [ ] “Breakfast” appears once on the Specials banner.
 - [ ] The Menu and Booking buttons have filled backgrounds and high-contrast
-      text, and are at least 56 px high.
+      18 pt text, and are at least 56 px high.
+- [ ] Tapping anywhere in the Menu button, including its background away from
+      the label, opens the Menu tab.
+- [ ] Tapping anywhere in the Booking button, including its background away
+      from the label, opens the Booking screen and shows “Booking coming soon”.
+- [ ] The Booking screen has a visible back button; tapping anywhere in its
+      button area returns to Home.
 - [ ] The “My Bookings” tab label is not clipped.
 - [ ] The tab bar has exactly three labelled tabs: Home, Menu, and My Bookings.
 - [ ] Tapping Menu opens the empty Menu placeholder; tapping My Bookings opens
