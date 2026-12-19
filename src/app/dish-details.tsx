@@ -59,6 +59,6 @@ export default function DishDetailsScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: '#FFF9F5' }, content: { padding: 20, paddingBottom: 32, gap: 18 },
   backButton: { minHeight: 56, alignSelf: 'flex-start', justifyContent: 'center', paddingHorizontal: 16, borderRadius: 8, backgroundColor: '#F0E4EA' }, backText: { color: '#523B50', fontSize: 18, fontWeight: '700' },
-  details: { gap: 14, padding: 20, minHeight: 270, justifyContent: 'center', borderRadius: 14, borderWidth: 1, borderColor: '#E3D6DE' }, name: { color: '#2B2530', fontSize: 28, fontWeight: '700' }, price: { color: '#523B50', fontSize: 20, fontWeight: '700' }, description: { color: '#352E35', fontSize: 17, lineHeight: 24 }, prepTime: { color: '#443844', fontSize: 16, fontWeight: '600' },
+  details: { gap: 14, padding: 16, minHeight: 270, justifyContent: 'flex-end', borderRadius: 14, borderWidth: 1, borderColor: '#E3D6DE' }, name: { color: '#2B2530', fontSize: 28, fontWeight: '700' }, price: { color: '#523B50', fontSize: 20, fontWeight: '700' }, description: { color: '#352E35', fontSize: 17, lineHeight: 24 }, prepTime: { color: '#443844', fontSize: 16, fontWeight: '600' },
   cutoff: { color: '#6E4318', fontSize: 15, lineHeight: 22 }, primaryButton: { minHeight: 56, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16, borderRadius: 8, backgroundColor: '#65465E' }, disabled: { opacity: 0.4 }, primaryText: { color: '#FFFFFF', fontSize: 18, fontWeight: '700' },
 });

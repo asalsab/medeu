@@ -101,6 +101,10 @@ before implementation begins.
 - [x] Make the full dish card tappable while keeping pre-order quantity controls independent.
 - [x] Add visible icons to the Home, Menu, and My Bookings tabs without adding a dependency.
 
+## Phase 16 — Position dish names and prices
+- [x] Align names and UZS prices at the bottom of pastel dish cards and details panels.
+- [x] Keep shared placeholder photography hidden; distinct dish photos are deferred until image generation can be run.
+
 ## Later (not planned for the MVP)
 - Connect the app to restaurant availability and booking services so staff can
   confirm or cancel requests and guests can see the updated status.

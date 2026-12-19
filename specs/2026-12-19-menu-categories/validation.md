@@ -14,6 +14,7 @@
 - [ ] The dish grid scrolls to the last card while the bottom tab bar stays
       visible.
 - [ ] Cards show dish name and price on varied pastel backgrounds without dish photos.
+- [ ] Dish name and price are aligned at the bottom of each card.
 - [ ] In ordinary browsing, tapping any part of a dish card, including unused
       space around its title and price, opens matching Dish details.
 - [ ] In booking mode, card background opens Dish details while quantity
