@@ -19,7 +19,8 @@ use plain fields and functions:
 - **Booking**: `date: Date`, `time: string`, `guests: number`,
   `status: BookingStatus`; belongs to one customer and reserves one table.
   A booking may have one pre-order. A newly submitted booking has status
-  `requested`; restaurant staff may change it to `confirmed` or `cancelled`.
+  `confirmed` automatically in the local prototype; the app does not contact
+  restaurant staff.
 - **BookingStatus**: `requested | confirmed | cancelled`.
 - **Table**: `number: number`, `spots: number`; `isFree(date, time): boolean`.
 - **PreOrder**: contains one or more order items; `total(): number` and

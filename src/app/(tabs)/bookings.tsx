@@ -29,11 +29,10 @@ export default function MyBookingsScreen() {
   return <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}>
     <ScrollView contentContainerStyle={styles.content}>
       <Text style={styles.title}>My Bookings</Text>
-      <Text style={styles.disclaimer}>Requests are stored on this device. The restaurant is not connected, so this app cannot confirm or cancel a booking.</Text>
       {loading ? <Text style={styles.message}>Loading bookings…</Text> : error ? <Text style={styles.error}>{error}</Text> : bookings.length === 0 ? <Text style={styles.message}>No bookings yet</Text> : bookings.map((booking) => {
         const total = booking.items.reduce((sum, item) => sum + item.price * item.quantity, 0);
         return <View key={booking.id} style={styles.card}>
-          <View style={styles.cardHeading}><Text style={styles.date}>{booking.date} · {booking.time}</Text><Text style={styles.status}>{booking.status}</Text></View>
+          <View style={styles.cardHeading}><Text style={styles.date}>{booking.date} · {booking.time}</Text><Text style={[styles.status, booking.status === 'confirmed' && styles.confirmedStatus, booking.status === 'cancelled' && styles.cancelledStatus]}>{booking.status[0].toUpperCase() + booking.status.slice(1)}</Text></View>
           <Text style={styles.detail}>{booking.guests} {booking.guests === 1 ? 'guest' : 'guests'} · Table {booking.table}</Text>
           <Text style={styles.detail}>For {booking.customer.name}</Text>
           {booking.items.length ? <View style={styles.order}>
@@ -49,6 +48,6 @@ export default function MyBookingsScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: '#FFF9F5' }, content: { padding: 20, paddingBottom: 32, gap: 14 }, title: { color: '#2B1718', fontSize: 28, fontWeight: '700' },
-  disclaimer: { color: '#5C4A4A', fontSize: 15, lineHeight: 22, padding: 12, borderRadius: 8, backgroundColor: '#FCE1E4' }, message: { color: '#2B1718', fontSize: 18, textAlign: 'center', marginTop: 36 }, error: { color: '#A01620', fontSize: 16 },
-  card: { gap: 8, padding: 16, borderRadius: 12, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#F0D9D9' }, cardHeading: { flexDirection: 'row', justifyContent: 'space-between', gap: 8, alignItems: 'center' }, date: { flex: 1, color: '#2B1718', fontSize: 18, fontWeight: '700' }, status: { color: '#8A4B00', backgroundColor: '#FFF0D9', paddingHorizontal: 10, paddingVertical: 5, borderRadius: 12, fontSize: 13, fontWeight: '700', textTransform: 'capitalize' }, detail: { color: '#5C4A4A', fontSize: 15, lineHeight: 21 }, order: { gap: 5, paddingTop: 8, borderTopWidth: 1, borderTopColor: '#F0D9D9' }, orderTitle: { color: '#2B1718', fontSize: 16, fontWeight: '700' }, total: { color: '#2B1718', fontSize: 17, fontWeight: '700', textAlign: 'right', marginTop: 4 },
+  message: { color: '#2B1718', fontSize: 18, textAlign: 'center', marginTop: 36 }, error: { color: '#A01620', fontSize: 16 },
+  card: { gap: 8, padding: 16, borderRadius: 12, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#F0D9D9' }, cardHeading: { flexDirection: 'row', justifyContent: 'space-between', gap: 8, alignItems: 'center' }, date: { flex: 1, color: '#2B1718', fontSize: 18, fontWeight: '700' }, status: { color: '#8A4B00', backgroundColor: '#FFF0D9', paddingHorizontal: 10, paddingVertical: 5, borderRadius: 12, fontSize: 13, fontWeight: '700' }, confirmedStatus: { color: '#14532D', backgroundColor: '#DCFCE7' }, cancelledStatus: { color: '#991B1B', backgroundColor: '#FEE2E2' }, detail: { color: '#5C4A4A', fontSize: 15, lineHeight: 21 }, order: { gap: 5, paddingTop: 8, borderTopWidth: 1, borderTopColor: '#F0D9D9' }, orderTitle: { color: '#2B1718', fontSize: 16, fontWeight: '700' }, total: { color: '#2B1718', fontSize: 17, fontWeight: '700', textAlign: 'right', marginTop: 4 },
 });

@@ -9,8 +9,8 @@ the kitchen time to prepare.
 ## What the app does
 A mobile app for Medeu, a Kazakh restaurant, where guests browse the menu, check
 table availability, request a booking, and optionally pre-order dishes as part
-of that booking. A booking is **requested** when submitted and becomes
-**confirmed** only after the restaurant confirms it.
+of that booking. The app marks each saved booking as **confirmed** automatically
+in its local prototype flow.
 
 ## Who it serves
 - **Guests** — individuals or groups who want to see dishes and prices in UZS,
@@ -32,8 +32,8 @@ of that booking. A booking is **requested** when submitted and becomes
 - Enter a name and phone number and submit a booking request.
 - Allow pre-order only as part of a booking and only when the booking is at
   least two hours away. Show dish quantities and the total in UZS.
-- Show the guest's bookings and their requested, confirmed, or cancelled
-  status.
+- Automatically accept bookings in the app and show the guest's confirmed
+  booking details.
 - Use Medeu branding and clear, high-contrast controls with buttons at least
   56 React Native layout units high.
 
@@ -45,8 +45,8 @@ of that booking. A booking is **requested** when submitted and becomes
 - Delivery, takeaway, reviews, loyalty points, and push or SMS notifications.
 
 ## What success looks like
-Guests can complete the flow from menu browsing through a booking request and
-can understand that a request is not confirmed yet. The app records each
+Guests can complete the flow from menu browsing through an automatically
+accepted local booking. The app records each
 pre-ordered dish and quantity and enforces the two-hour cutoff. In a restaurant
 pilot, Dilshod will compare missed bookings and guest wait times with the
 baseline and set numeric improvement targets from the pilot results.

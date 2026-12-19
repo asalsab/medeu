@@ -29,7 +29,7 @@ export default function BookingSubmitScreen() {
         guests: Number(params.guests ?? 1),
         table: Number(params.table ?? 0),
         customer: { name: name.trim(), phone: phone.trim() },
-        status: 'requested',
+        status: 'confirmed',
         items,
         createdAt: new Date().toISOString(),
       });

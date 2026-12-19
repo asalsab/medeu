@@ -31,7 +31,15 @@ export async function getBookings(): Promise<BookingRecord[]> {
   if (!stored) return [];
   try {
     const parsed: unknown = JSON.parse(stored);
-    return Array.isArray(parsed) ? parsed as BookingRecord[] : [];
+    if (!Array.isArray(parsed)) return [];
+    const bookings = parsed as BookingRecord[];
+    const autoConfirmed = bookings.map((booking) => booking.status === 'requested'
+      ? { ...booking, status: 'confirmed' as const }
+      : booking);
+    if (autoConfirmed.some((booking, index) => booking.status !== bookings[index].status)) {
+      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(autoConfirmed));
+    }
+    return autoConfirmed;
   } catch {
     return [];
   }

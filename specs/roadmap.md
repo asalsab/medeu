@@ -75,14 +75,14 @@ before implementation begins.
 - [x] Collect the guest's name and phone number after slot and optional dish
       selection, as in the wireflow.
 - [x] Create a booking with date, time, guest count, customer details, and any
-      pre-order. Set its status to `requested`.
-- [x] Show a waiting-for-restaurant message; do not label the request confirmed.
+      pre-order. Mark it `confirmed` automatically in the local app.
+- [x] Show a booking confirmation message.
 - [x] Save the booking and its dish quantities on the device with the approved
       AsyncStorage dependency.
 
 ## Phase 13 — Show My Bookings
 - [x] Show “No bookings yet” when no saved bookings exist.
-- [x] Show the guest's saved bookings, requested/confirmed/cancelled status,
+- [x] Show the guest's saved bookings and confirmed status,
       and pre-ordered dishes and quantities when present.
 - [x] Explain that the app cannot confirm or cancel a request because it has no
       live restaurant connection.
@@ -109,6 +109,13 @@ before implementation begins.
 - [x] Reduce the size of Menu card +/− controls while keeping usable touch areas.
 - [x] Make Dish details “Pre-order” turn into an adjustable quantity stepper and retain the count in Menu.
 - [x] Return from Dish details with the normal backward navigation transition.
+
+## Phase 18 — Auto-confirm local bookings and refresh Home branding
+- [x] Automatically mark submitted bookings as confirmed and update old local requests.
+- [x] Remove the restaurant/kitchen connection disclaimer from My Bookings.
+- [x] Label the Home Specials section “Breakfasts”.
+- [x] Use a crisp Medeu wordmark built from text instead of the raster logo.
+- [x] Match the selected quantity's size/visibility to the Pre-order action.
 
 ## Later (not planned for the MVP)
 - Connect the app to restaurant availability and booking services so staff can

@@ -14,15 +14,13 @@ export default function HomeScreen() {
     <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}>
       <ScrollView contentContainerStyle={[styles.content, compact && styles.compactContent]}>
         <Text style={styles.welcome}>Welcome</Text>
-        <Image
-          source={require('@/assets/images/medeu-logo.jpg')}
-          contentFit="contain"
-          style={[styles.logo, compact && styles.compactLogo]}
-          accessibilityLabel="Medeu, Kazakh dish"
-        />
+        <View style={[styles.brand, compact && styles.compactBrand]} accessible accessibilityLabel="Medeu, Kazakh dish">
+          <Text style={styles.brandName}>Medeu</Text>
+          <Text style={styles.brandSubtitle}>kazakh dish</Text>
+        </View>
         <Text style={styles.hours}>Daily 9:30–23:00</Text>
         <View style={styles.specials}>
-          <Text style={styles.specialsTitle}>Specials</Text>
+          <Text style={styles.specialsTitle}>Breakfasts</Text>
           <Image
             source={require('@/assets/images/specials-food.jpeg')}
             contentFit="cover"
@@ -56,8 +54,10 @@ const styles = StyleSheet.create({
   content: { alignItems: 'center', paddingHorizontal: 24, paddingTop: 12, paddingBottom: 24, gap: 16 },
   compactContent: { paddingTop: 8, paddingBottom: 16, gap: 12 },
   welcome: { color: colors.ink, fontSize: 32, fontWeight: '700', textAlign: 'center' },
-  logo: { width: '100%', height: 130, borderRadius: 8 },
-  compactLogo: { height: 100 },
+  brand: { width: '100%', height: 130, alignItems: 'center', justifyContent: 'center', borderRadius: 8, backgroundColor: colors.pink, borderWidth: 1, borderColor: '#EAC7D2' },
+  compactBrand: { height: 100 },
+  brandName: { color: colors.red, fontFamily: 'serif', fontSize: 56, lineHeight: 64, fontWeight: '700', letterSpacing: 1 },
+  brandSubtitle: { color: '#583E4B', fontFamily: 'serif', fontSize: 17, letterSpacing: 3, marginTop: -4 },
   hours: { color: colors.ink, fontSize: 20, fontWeight: '600', textAlign: 'center' },
   specials: { width: '100%', gap: 8 },
   specialsTitle: { color: colors.red, fontSize: 28, fontWeight: '700' },

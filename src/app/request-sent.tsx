@@ -6,8 +6,8 @@ export default function RequestSentScreen() {
   const router = useRouter();
   const { date = '', time = '' } = useLocalSearchParams<{ date?: string; time?: string }>();
   return <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}><View style={styles.content}>
-    <Text style={styles.title}>Booking request sent</Text>
-    <Text style={styles.detail}>Your request for {date} at {time} is waiting for the restaurant. It is not confirmed yet.</Text>
+    <Text style={styles.title}>Booking confirmed</Text>
+    <Text style={styles.detail}>Your table for {date} at {time} is confirmed.</Text>
     <Pressable style={styles.button} onPress={() => router.replace('/')} accessibilityRole="button"><Text style={styles.buttonText}>Back to Home</Text></Pressable>
   </View></SafeAreaView>;
 }
