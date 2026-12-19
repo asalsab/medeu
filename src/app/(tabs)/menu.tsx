@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { MENU_CATEGORIES, menuItems, popularDishNames, type MenuCategory } from '@/data/menuItems';
 import { hasActiveBookingDraft } from '@/data/bookings';
 import { loadMenuOrderDraft, saveMenuOrderDraft } from '@/data/menuOrderDraft';
+import { medeUColors } from '@/theme/colors';
 
 const popularDishNameSet = new Set<string>(popularDishNames);
 const popularDishes = menuItems.filter((dish) => popularDishNameSet.has(dish.name));
@@ -67,7 +68,7 @@ export default function MenuScreen() {
     : menuItems.filter((dish) => dish.category === selectedCategory);
   const selected = useMemo(() => menuItems
     .filter((dish) => preorderAllowed && (quantities[dish.name] ?? 0) > 0)
-    .map((dish) => ({ name: dish.name, quantity: quantities[dish.name], price: dish.price })), [preorderAllowed, quantities]);
+    .map((dish) => ({ name: dish.name, quantity: quantities[dish.name], price: dish.price, prepTime: dish.prepTime, status: 'ordered' as const })), [preorderAllowed, quantities]);
   const total = selected.reduce((sum, item) => sum + item.quantity * item.price, 0);
 
   const flowParams = {
@@ -141,10 +142,10 @@ export default function MenuScreen() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#FFF9F5' }, list: { flex: 1 }, content: { paddingHorizontal: 16, paddingTop: 12, paddingBottom: 20 },
+  screen: { flex: 1, backgroundColor: medeUColors.cream }, list: { flex: 1 }, content: { paddingHorizontal: 16, paddingTop: 12, paddingBottom: 20 },
   header: { alignItems: 'center', marginBottom: 14 }, title: { color: '#2B1718', fontSize: 32, fontWeight: '700' }, bookingContext: { color: '#40333A', fontSize: 15, lineHeight: 21, marginBottom: 12, padding: 10, borderRadius: 8, backgroundColor: '#F3E8EE' },
-  categoryScroller: { marginHorizontal: -16, marginBottom: 12 }, categoryList: { paddingHorizontal: 16, gap: 8 }, categoryButton: { minHeight: 56, justifyContent: 'center', paddingHorizontal: 14, borderRadius: 28, backgroundColor: '#F0E4EA' }, selectedCategoryButton: { backgroundColor: '#6A4560' }, categoryText: { color: '#463341', fontSize: 16, fontWeight: '700' }, selectedCategoryText: { color: '#FFFFFF' },
+  categoryScroller: { marginHorizontal: -16, marginBottom: 12 }, categoryList: { paddingHorizontal: 16, gap: 8 }, categoryButton: { minHeight: 56, justifyContent: 'center', paddingHorizontal: 14, borderRadius: 28, backgroundColor: medeUColors.lightTurquoise }, selectedCategoryButton: { backgroundColor: medeUColors.turquoise }, categoryText: { color: medeUColors.turquoise, fontSize: 16, fontWeight: '700' }, selectedCategoryText: { color: '#FFFFFF' },
   sectionTitle: { color: '#523B50', fontSize: 24, fontWeight: '700', marginBottom: 12 }, grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 12 }, card: { width: '48%', minHeight: 150, padding: 12, justifyContent: 'flex-end', borderRadius: 12, borderWidth: 1, borderColor: '#E3D6DE', overflow: 'hidden' }, dishInfo: { minHeight: 68, justifyContent: 'flex-end', paddingHorizontal: 4, paddingTop: 6 }, dishName: { color: '#2B2530', fontSize: 16, fontWeight: '700' }, price: { color: '#443844', fontSize: 14, fontWeight: '600', marginTop: 4 },
-  orderControls: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: 6, marginTop: 8 }, countButton: { width: 34, height: 36, alignItems: 'center', justifyContent: 'center', borderRadius: 8, backgroundColor: '#65465E' }, disabled: { opacity: 0.4 }, countText: { color: '#FFFFFF', fontSize: 20, fontWeight: '700' }, quantity: { minWidth: 22, textAlign: 'center', color: '#2B2530', fontSize: 16, fontWeight: '700' },
-  orderFooter: { gap: 6, paddingHorizontal: 16, paddingTop: 10, paddingBottom: 10, backgroundColor: '#FFF9F5', borderTopWidth: 1, borderTopColor: '#E3D6DE' }, cutoff: { color: '#6E4318', fontSize: 13, lineHeight: 18, paddingVertical: 4 }, subtotal: { color: '#443844', fontSize: 13 }, total: { color: '#2B2530', fontSize: 17, fontWeight: '700', textAlign: 'right' }, continueButton: { minHeight: 56, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 14, borderRadius: 8, backgroundColor: '#65465E' }, continueText: { color: '#FFFFFF', fontSize: 17, fontWeight: '700', textAlign: 'center' },
+  orderControls: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: 6, marginTop: 8 }, countButton: { width: 34, height: 36, alignItems: 'center', justifyContent: 'center', borderRadius: 8, backgroundColor: medeUColors.turquoise }, disabled: { opacity: 0.4 }, countText: { color: '#FFFFFF', fontSize: 20, fontWeight: '700' }, quantity: { minWidth: 22, textAlign: 'center', color: '#2B2530', fontSize: 16, fontWeight: '700' },
+  orderFooter: { gap: 6, paddingHorizontal: 16, paddingTop: 10, paddingBottom: 10, backgroundColor: medeUColors.cream, borderTopWidth: 1, borderTopColor: medeUColors.lightTurquoise }, cutoff: { color: '#6E4318', fontSize: 13, lineHeight: 18, paddingVertical: 4 }, subtotal: { color: '#443844', fontSize: 13 }, total: { color: '#2B2530', fontSize: 17, fontWeight: '700', textAlign: 'right' }, continueButton: { minHeight: 56, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 14, borderRadius: 8, backgroundColor: medeUColors.turquoise }, continueText: { color: '#FFFFFF', fontSize: 17, fontWeight: '700', textAlign: 'center' },
 });

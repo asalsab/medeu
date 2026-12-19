@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { findFreeTable } from '../data/tables';
 import { setActiveBookingDraft } from '../data/bookings';
 import { clearMenuOrderDraft } from '../data/menuOrderDraft';
+import { medeUColors } from '@/theme/colors';
 
 export default function AvailabilityScreen() {
   const router = useRouter();
@@ -36,10 +37,10 @@ export default function AvailabilityScreen() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, padding: 20, backgroundColor: '#FFF9F5' },
+  screen: { flex: 1, padding: 20, backgroundColor: medeUColors.cream },
   content: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 16, padding: 24 },
   title: { color: '#2B1718', fontSize: 26, fontWeight: '700', textAlign: 'center' },
   detail: { color: '#5C4A4A', fontSize: 18, textAlign: 'center' },
-  button: { minHeight: 56, minWidth: 110, alignSelf: 'flex-start', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 18, borderRadius: 8, backgroundColor: '#C91924' },
+  button: { minHeight: 56, minWidth: 110, alignSelf: 'flex-start', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 18, borderRadius: 8, backgroundColor: medeUColors.turquoise },
   buttonText: { color: '#FFFFFF', fontSize: 18, fontWeight: '700' },
 });

@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { medeUColors } from '@/theme/colors';
 
 function getTomorrowDate() {
   const tomorrow = new Date();
@@ -129,19 +130,19 @@ export default function BookingSlotScreen() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#FFF9F5' },
+  screen: { flex: 1, backgroundColor: medeUColors.cream },
   content: { padding: 20, paddingBottom: 32, gap: 10 },
-  backButton: { minHeight: 56, minWidth: 110, alignSelf: 'flex-start', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16, borderRadius: 8, backgroundColor: '#FCE1E4', marginBottom: 8 },
-  backText: { color: '#C91924', fontSize: 18, fontWeight: '700' },
-  title: { color: '#2B1718', fontSize: 28, fontWeight: '700', marginBottom: 8 },
-  label: { color: '#2B1718', fontSize: 17, fontWeight: '600' },
+  backButton: { minHeight: 56, minWidth: 110, alignSelf: 'flex-start', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16, borderRadius: 8, backgroundColor: medeUColors.lightTurquoise, marginBottom: 8 },
+  backText: { color: medeUColors.turquoise, fontSize: 18, fontWeight: '700' },
+  title: { color: medeUColors.ink, fontSize: 28, fontWeight: '700', marginBottom: 8 },
+  label: { color: medeUColors.ink, fontSize: 17, fontWeight: '600' },
   input: { minHeight: 56, paddingHorizontal: 14, borderRadius: 8, borderWidth: 1, borderColor: '#8A7373', color: '#2B1718', backgroundColor: '#FFFFFF', fontSize: 18 },
   guestControls: { flexDirection: 'row', alignItems: 'center', gap: 20, marginBottom: 8 },
-  countButton: { width: 56, height: 56, alignItems: 'center', justifyContent: 'center', borderRadius: 8, backgroundColor: '#C91924' },
+  countButton: { width: 56, height: 56, alignItems: 'center', justifyContent: 'center', borderRadius: 8, backgroundColor: medeUColors.turquoise },
   countText: { color: '#FFFFFF', fontSize: 28, fontWeight: '700' },
   guestCount: { minWidth: 32, color: '#2B1718', fontSize: 22, fontWeight: '700', textAlign: 'center' },
   error: { color: '#A01620', fontSize: 15, lineHeight: 21 },
-  primaryButton: { minHeight: 56, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16, borderRadius: 8, backgroundColor: '#C91924', marginTop: 8 },
+  primaryButton: { minHeight: 56, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16, borderRadius: 8, backgroundColor: medeUColors.turquoise, marginTop: 8 },
   primaryText: { color: '#FFFFFF', fontSize: 18, fontWeight: '700' },
   pressed: { opacity: 0.75 },
 });

@@ -30,12 +30,12 @@ is the first roadmap phase and does not implement menu or booking features.
   - “Welcome” heading.
   - Medeu logo and the “Kazakh dish” subtitle.
   - Opening hours: “Daily 9:30–23:00”.
-  - A “Specials” banner using the latest food photo supplied by the user and
-    bundled locally as `assets/images/specials-food.jpeg`.
+  - A “Special Offers” banner: a solid pastel rectangle that preserves the
+    existing banner dimensions and rounded shape.
   - A **Menu** button that opens the Menu tab placeholder.
   - A **Booking** button that opens a simple screen stating “Booking coming
     soon”.
-- Bundle local image assets needed for the Medeu logo and breakfast banner.
+- Render the Medeu wordmark as crisp text and use a solid pastel banner; no logo or Specials image is required.
 - Use the existing Expo Router and `StyleSheet` stack. Keep controls high
   contrast and readable; make every button at least 56 px high and the two
   Home action buttons 18 pt text.
@@ -52,8 +52,7 @@ is the first roadmap phase and does not implement menu or booking features.
 
 - Use **Medeu** consistently as the restaurant name.
 - Opening hours are daily 9:30–23:00.
-- The Home Specials banner uses the user-provided assortment photo instead of
-  the previous breakfast image.
+- The Home banner is a solid pastel banner and uses no photo.
 - Menu and My Bookings remain empty tab placeholders in this phase.
 - The Home Booking action opens a separate, simple “Booking coming soon”
   placeholder screen; it does not start a booking flow.

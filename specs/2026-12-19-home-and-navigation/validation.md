@@ -6,12 +6,12 @@
 - [ ] `npx expo start` launches the app without startup errors.
 - [ ] Open the app on Android and iPhone (or Expo Go on each available device)
       and in the web browser using `w`.
-- [ ] Home opens by default and shows “Welcome”, the Medeu logo with “Kazakh
-      dish”, daily hours 9:30–23:00, and the user-supplied food photo in
-      Specials.
+- [ ] Home opens by default and shows “Welcome”, the Medeu wordmark with
+      “Kazakh dish”, daily hours 9:30–23:00, and the pastel Special Offers
+      banner.
 - [ ] “Welcome” is fully visible and not covered by the camera cut-out; the
       iPhone safe area is respected.
-- [ ] “Breakfast” appears once on the Specials banner.
+- [ ] “Special Offers” appears once above the banner; the banner has no photo.
 - [ ] The Menu and Booking buttons have filled backgrounds and high-contrast
       18 pt text, and are at least 56 px high.
 - [ ] Tapping anywhere in the Menu button, including its background away from
@@ -29,8 +29,8 @@
 - [ ] The Home Booking button opens the screen that says “Booking coming soon”.
 - [ ] Check button dimensions in the rendered app: every button is at least
       56 px high, and Home action button text is 18 pt.
-- [ ] Check the updated Specials photo and logo load from bundled local assets
-      with no network connection.
+- [ ] Check the Special Offers banner is the same rounded rectangle as before
+      and uses the pastel brand color; the wordmark is crisp text, not an image.
 - [ ] Verify the screen remains readable at common phone widths and that
       labels and button text have strong contrast.
 - [ ] Confirm the phase adds no dependency and does not include menu, booking,

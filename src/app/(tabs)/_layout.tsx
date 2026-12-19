@@ -1,18 +1,19 @@
 import { Tabs } from 'expo-router';
 import { Text } from 'react-native';
+import { medeUColors } from '@/theme/colors';
 
-const pink = '#FCE1E4';
-const red = '#C91924';
+const turquoise = medeUColors.turquoise;
+const paleTurquoise = medeUColors.lightTurquoise;
 
 export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: red,
-        tabBarInactiveTintColor: '#5C4A4A',
+        tabBarActiveTintColor: turquoise,
+        tabBarInactiveTintColor: medeUColors.mutedInk,
         // Let the navigator include the iPhone home-indicator safe area.
-        tabBarStyle: { backgroundColor: '#FFF9F5', borderTopColor: pink },
+        tabBarStyle: { backgroundColor: medeUColors.cream, borderTopColor: paleTurquoise },
         tabBarLabelStyle: { fontSize: 14, fontWeight: '600', lineHeight: 20 },
       }}>
       <Tabs.Screen name="index" options={{ title: 'Home', tabBarAccessibilityLabel: 'Home tab', tabBarIcon: ({ color, size }) => <Text style={{ color, fontSize: size, lineHeight: size }}>⌂</Text> }} />

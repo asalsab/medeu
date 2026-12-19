@@ -1,12 +1,12 @@
-# Phase 15 — Update Home photo, full-card taps, and tab icons
+# Phase 15 — Update Home visual, full-card taps, and tab icons
 
 ## Goal
 
-Use the user's supplied food assortment photo in Home Specials, make every part of a dish card open its details, and add icons to the three bottom tabs.
+Use a pastel banner for Home Specials (the prior photo treatment was superseded by Phase 19), make every part of a dish card open its details, and add icons to the three bottom tabs.
 
 ## Work
 
-- Bundle `IMG_0988.jpeg` as a local image and use it for the Specials banner.
+- Keep the Specials banner in its existing rounded-rectangle shape; Phase 19 defines its current pastel fill.
 - Make dish cards open Dish details from the whole card surface while preserving independent add/remove controls in booking mode.
 - Give Home, Menu, and My Bookings visible tab icons without introducing a new dependency.
 - Update Home and Menu validation checks.

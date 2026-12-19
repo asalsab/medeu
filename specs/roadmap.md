@@ -10,7 +10,7 @@ before implementation begins.
 
 ## Phase 1 — Finish Home and navigation
 - [x] Respect the iPhone safe area so the Welcome title clears the camera cut-out.
-- [x] Show the word “Breakfast” only once; it is already part of the bundled photo.
+- [x] Show the “Special Offers” heading once above the solid pastel banner.
 - [x] Give the Menu and Booking actions filled backgrounds and high-contrast
       text. Keep them at least 56 layout units high with 18 pt labels.
 - [x] Adjust the tab bar so the full My Bookings label is visible on iPhone.
@@ -82,10 +82,8 @@ before implementation begins.
 
 ## Phase 13 — Show My Bookings
 - [x] Show “No bookings yet” when no saved bookings exist.
-- [x] Show the guest's saved bookings and confirmed status,
-      and pre-ordered dishes and quantities when present.
-- [x] Explain that the app cannot confirm or cancel a request because it has no
-      live restaurant connection.
+- [x] Show the guest's saved bookings and confirmed status, plus pre-ordered
+      dishes and quantities when present.
 
 ## Phase 14 — Build pre-orders in the regular Menu tab
 - [x] After a suitable table is found, open the regular Menu tab with the slot
@@ -97,7 +95,7 @@ before implementation begins.
 - [x] Use explicit visible text colors in the Full name and phone fields.
 
 ## Phase 15 — Refine the Home and Menu affordances
-- [x] Use the user-supplied food assortment photo for Home Specials.
+- [x] Previously used the user-supplied food assortment photo for Home Specials; Phase 19 replaces it with a pastel banner.
 - [x] Make the full dish card tappable while keeping pre-order quantity controls independent.
 - [x] Add visible icons to the Home, Menu, and My Bookings tabs without adding a dependency.
 
@@ -113,9 +111,14 @@ before implementation begins.
 ## Phase 18 — Auto-confirm local bookings and refresh Home branding
 - [x] Automatically mark submitted bookings as confirmed and update old local requests.
 - [x] Remove the restaurant/kitchen connection disclaimer from My Bookings.
-- [x] Label the Home Specials section “Breakfasts”.
+- [x] Previously labelled the section “Breakfasts”; Phase 19 changes it to “Special Offers”.
 - [x] Use a crisp Medeu wordmark built from text instead of the raster logo.
 - [x] Match the selected quantity's size/visibility to the Pre-order action.
+
+## Phase 19 — Kazakh palette and ordered dish details
+- [x] Change the Home heading to “Special Offers” and use a same-shape pastel banner.
+- [x] Use a cohesive turquoise, pale-turquoise, and gold palette across buttons.
+- [x] Show pre-order dish preparation time and “Ordered” status in My Bookings.
 
 ## Later (not planned for the MVP)
 - Connect the app to restaurant availability and booking services so staff can

@@ -16,13 +16,13 @@
 3. **Prepare the Medeu home assets and content**
    - Use Medeu branding, including the “Kazakh dish” subtitle, from the Home
      wireframe in `docs/wireframes/6D0E3409-0C0E-4668-B5FE-E101CF52DCBF.jpeg`.
-   - Use the user's supplied food assortment photo for the Specials banner and
-     bundle it locally.
+   - Show the current pastel Special Offers banner in the original banner
+     shape and dimensions; do not render the earlier food photo.
    - Display the approved opening hours: daily 9:30–23:00.
 
 4. **Build the Home screen actions**
-   - Show “Welcome”, Medeu logo and subtitle, opening hours, and the Specials
-     breakfast photo banner.
+   - Show “Welcome”, Medeu wordmark and subtitle, opening hours, and the
+     pastel Special Offers banner.
    - Add large “Menu” and “Booking” buttons. “Menu” opens the Menu placeholder;
      “Booking” opens a simple “Booking coming soon” placeholder screen.
    - Use React Native `StyleSheet` and the existing installed dependencies.

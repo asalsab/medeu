@@ -1,7 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { menuItems } from './menuItems';
 
 export type BookingStatus = 'requested' | 'confirmed' | 'cancelled';
-export type BookingOrderItem = { name: string; quantity: number; price: number };
+export type BookingOrderItem = { name: string; quantity: number; price: number; prepTime?: number; status?: 'ordered' };
 export type BookingRecord = {
   id: string;
   date: string;
@@ -33,13 +34,23 @@ export async function getBookings(): Promise<BookingRecord[]> {
     const parsed: unknown = JSON.parse(stored);
     if (!Array.isArray(parsed)) return [];
     const bookings = parsed as BookingRecord[];
-    const autoConfirmed = bookings.map((booking) => booking.status === 'requested'
-      ? { ...booking, status: 'confirmed' as const }
-      : booking);
-    if (autoConfirmed.some((booking, index) => booking.status !== bookings[index].status)) {
-      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(autoConfirmed));
+    let changed = false;
+    const updatedBookings = bookings.map((booking) => {
+      const status = booking.status === 'requested' ? 'confirmed' : booking.status;
+      if (status !== booking.status) changed = true;
+      const items = (booking.items ?? []).map((item) => {
+        const dish = menuItems.find((menuItem) => menuItem.name === item.name);
+        const prepTime = item.prepTime ?? dish?.prepTime;
+        const itemStatus = item.status ?? 'ordered';
+        if (prepTime !== item.prepTime || itemStatus !== item.status) changed = true;
+        return { ...item, ...(prepTime === undefined ? {} : { prepTime }), status: itemStatus };
+      });
+      return { ...booking, status, items };
+    });
+    if (changed) {
+      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(updatedBookings));
     }
-    return autoConfirmed;
+    return updatedBookings;
   } catch {
     return [];
   }
