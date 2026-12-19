@@ -96,6 +96,11 @@ before implementation begins.
 - [x] Hide dish photos in customer screens and use readable pastel card colors.
 - [x] Use explicit visible text colors in the Full name and phone fields.
 
+## Phase 15 — Refine the Home and Menu affordances
+- [x] Use the user-supplied food assortment photo for Home Specials.
+- [x] Make the full dish card tappable while keeping pre-order quantity controls independent.
+- [x] Add visible icons to the Home, Menu, and My Bookings tabs without adding a dependency.
+
 ## Later (not planned for the MVP)
 - Connect the app to restaurant availability and booking services so staff can
   confirm or cancel requests and guests can see the updated status.

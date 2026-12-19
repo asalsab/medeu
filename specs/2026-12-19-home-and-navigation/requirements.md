@@ -30,7 +30,8 @@ is the first roadmap phase and does not implement menu or booking features.
   - “Welcome” heading.
   - Medeu logo and the “Kazakh dish” subtitle.
   - Opening hours: “Daily 9:30–23:00”.
-  - A “Specials” banner using the supplied breakfast photo from `docs/`.
+  - A “Specials” banner using the latest food photo supplied by the user and
+    bundled locally as `assets/images/specials-food.jpeg`.
   - A **Menu** button that opens the Menu tab placeholder.
   - A **Booking** button that opens a simple screen stating “Booking coming
     soon”.
@@ -51,8 +52,8 @@ is the first roadmap phase and does not implement menu or booking features.
 
 - Use **Medeu** consistently as the restaurant name.
 - Opening hours are daily 9:30–23:00.
-- The Home screen uses the supplied breakfast photo from the design materials
-  for its Specials banner.
+- The Home Specials banner uses the user-provided assortment photo instead of
+  the previous breakfast image.
 - Menu and My Bookings remain empty tab placeholders in this phase.
 - The Home Booking action opens a separate, simple “Booking coming soon”
   placeholder screen; it does not start a booking flow.

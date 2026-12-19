@@ -103,10 +103,11 @@ export default function MenuScreen() {
             const quantity = quantities[dish.name] ?? 0;
             const dishIndex = menuItems.findIndex((item) => item.name === dish.name);
             return <View key={dish.name} style={[styles.card, { backgroundColor: pastelColors[dishIndex % pastelColors.length] }]}>
-              <Pressable onPress={() => openDish(dish.name)} accessibilityRole="button" accessibilityLabel={`View details for ${dish.name}`} style={styles.dishInfo}>
+              <Pressable onPress={() => openDish(dish.name)} accessibilityRole="button" accessibilityLabel={`View details for ${dish.name}`} style={StyleSheet.absoluteFill} />
+              <View pointerEvents="none" style={styles.dishInfo}>
                 <Text style={styles.dishName}>{dish.name}</Text>
                 <Text style={styles.price}>{formatPrice(dish.price)}</Text>
-              </Pressable>
+              </View>
               {bookingMode ? <View style={styles.orderControls}>
                 <Pressable style={styles.countButton} onPress={() => changeQuantity(dish.name, -1)} accessibilityLabel={`Remove one ${dish.name}`} accessibilityRole="button"><Text style={styles.countText}>−</Text></Pressable>
                 <Text style={styles.quantity} accessibilityLabel={`${quantity} ${dish.name} selected`}>{quantity}</Text>

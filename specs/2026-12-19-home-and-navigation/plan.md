@@ -16,8 +16,8 @@
 3. **Prepare the Medeu home assets and content**
    - Use Medeu branding, including the “Kazakh dish” subtitle, from the Home
      wireframe in `docs/wireframes/6D0E3409-0C0E-4668-B5FE-E101CF52DCBF.jpeg`.
-   - Use the supplied docs photo for the breakfast Specials banner and bundle
-     the needed image assets locally.
+   - Use the user's supplied food assortment photo for the Specials banner and
+     bundle it locally.
    - Display the approved opening hours: daily 9:30–23:00.
 
 4. **Build the Home screen actions**

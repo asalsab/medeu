@@ -7,7 +7,8 @@
 - [ ] Open the app on Android and iPhone (or Expo Go on each available device)
       and in the web browser using `w`.
 - [ ] Home opens by default and shows “Welcome”, the Medeu logo with “Kazakh
-      dish”, daily hours 9:30–23:00, and the Specials breakfast photo.
+      dish”, daily hours 9:30–23:00, and the user-supplied food photo in
+      Specials.
 - [ ] “Welcome” is fully visible and not covered by the camera cut-out; the
       iPhone safe area is respected.
 - [ ] “Breakfast” appears once on the Specials banner.
@@ -21,14 +22,15 @@
       button area returns to Home.
 - [ ] The “My Bookings” tab label is not clipped.
 - [ ] The tab bar has exactly three labelled tabs: Home, Menu, and My Bookings.
+- [ ] Home, Menu, and My Bookings each show a visible matching icon above the label.
 - [ ] Tapping Menu opens the empty Menu placeholder; tapping My Bookings opens
       the empty My Bookings placeholder.
 - [ ] The Home Menu button opens the Menu tab.
 - [ ] The Home Booking button opens the screen that says “Booking coming soon”.
 - [ ] Check button dimensions in the rendered app: every button is at least
       56 px high, and Home action button text is 18 pt.
-- [ ] Check the home photo and logo load from bundled local assets with no
-      network connection.
+- [ ] Check the updated Specials photo and logo load from bundled local assets
+      with no network connection.
 - [ ] Verify the screen remains readable at common phone widths and that
       labels and button text have strong contrast.
 - [ ] Confirm the phase adds no dependency and does not include menu, booking,

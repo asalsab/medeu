@@ -24,10 +24,10 @@ export default function HomeScreen() {
         <View style={styles.specials}>
           <Text style={styles.specialsTitle}>Specials</Text>
           <Image
-            source={require('@/assets/images/breakfast-special.jpg')}
+            source={require('@/assets/images/specials-food.jpeg')}
             contentFit="cover"
             style={[styles.banner, compact && styles.compactBanner]}
-            accessibilityLabel="Breakfast: traditional Kazakh bread and baursak"
+            accessibilityLabel="Specials: traditional Kazakh bread, baursak, dairy, and dried fruit"
           />
         </View>
         <View style={styles.actions}>

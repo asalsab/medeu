@@ -14,7 +14,10 @@
 - [ ] The dish grid scrolls to the last card while the bottom tab bar stays
       visible.
 - [ ] Cards show dish name and price on varied pastel backgrounds without dish photos.
-- [ ] In ordinary browsing, tapping a card opens Dish details.
+- [ ] In ordinary browsing, tapping any part of a dish card, including unused
+      space around its title and price, opens matching Dish details.
+- [ ] In booking mode, card background opens Dish details while quantity
+      controls remain independently tappable.
 - [ ] In booking mode, each card shows add/remove quantity controls directly in the menu.
 - [ ] Quantity subtotals and the total update in place; the bottom action continues with or without dishes.
 - [ ] An available booking slot opens the regular Menu tab in booking mode, with the tab bar visible.

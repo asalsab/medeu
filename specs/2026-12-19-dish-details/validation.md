@@ -3,7 +3,7 @@
 ## Before merge
 
 - [ ] `npx tsc --noEmit` completes successfully.
-- [ ] Tapping a dish card opens the matching Dish details screen.
+- [ ] Tapping anywhere on a dish card opens the matching Dish details screen.
 - [ ] Details show the matching pastel color card, name, description, UZS
       price, and preparation time without a dish photo.
 - [ ] Back to Menu returns to the Menu tab with category filtering available.
