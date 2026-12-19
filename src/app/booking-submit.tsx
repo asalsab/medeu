@@ -2,6 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { saveBooking, type BookingOrderItem } from '../data/bookings';
 
 export default function BookingSubmitScreen() {
   const router = useRouter();
@@ -9,9 +10,34 @@ export default function BookingSubmitScreen() {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [error, setError] = useState('');
-  function submit() {
-    if (!name.trim() || phone.trim().length < 7) { setError('Enter your name and a valid phone number.'); return; }
+  const [saving, setSaving] = useState(false);
+  async function submit() {
+    if (!name.trim() || phone.replace(/\D/g, '').length < 7) { setError('Enter your name and a valid phone number.'); return; }
+    setSaving(true);
+    setError('');
+    try {
+      let items: BookingOrderItem[] = [];
+      try {
+        const parsed: unknown = JSON.parse(params.items ?? '[]');
+        if (Array.isArray(parsed)) items = parsed as BookingOrderItem[];
+      } catch { items = []; }
+      await saveBooking({
+        id: `${Date.now()}`,
+        date: params.date ?? '',
+        time: params.time ?? '',
+        guests: Number(params.guests ?? 1),
+        table: Number(params.table ?? 0),
+        customer: { name: name.trim(), phone: phone.trim() },
+        status: 'requested',
+        items,
+        createdAt: new Date().toISOString(),
+      });
     router.push({ pathname: '/request-sent', params: { ...params, name: name.trim(), phone: phone.trim() } });
+    } catch {
+      setError('We could not save the booking request. Please try again.');
+    } finally {
+      setSaving(false);
+    }
   }
   return <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}>
     <View style={styles.content}>
@@ -21,7 +47,7 @@ export default function BookingSubmitScreen() {
       <TextInput value={name} onChangeText={setName} placeholder="Full name" style={styles.input} accessibilityLabel="Full name" />
       <TextInput value={phone} onChangeText={setPhone} placeholder="Phone number" keyboardType="phone-pad" style={styles.input} accessibilityLabel="Phone number" />
       {error ? <Text style={styles.error}>{error}</Text> : null}
-      <Pressable style={styles.primary} onPress={submit} accessibilityRole="button"><Text style={styles.primaryText}>Send booking request</Text></Pressable>
+      <Pressable style={styles.primary} onPress={submit} disabled={saving} accessibilityRole="button"><Text style={styles.primaryText}>{saving ? 'Saving…' : 'Send booking request'}</Text></Pressable>
     </View>
   </SafeAreaView>;
 }
