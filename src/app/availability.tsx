@@ -7,7 +7,7 @@ export default function AvailabilityScreen() {
   const router = useRouter();
   const { date = '', time = '', guests = '1' } = useLocalSearchParams<{ date?: string; time?: string; guests?: string }>();
   const count = Number(guests);
-  const table = findFreeTable(count, time);
+  const table = findFreeTable(count, date, time);
 
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}>
